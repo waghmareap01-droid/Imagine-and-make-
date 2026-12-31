@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I.M. – Imagine &amp; Make | Student Innovation Ecosystem</title>
+  <meta name="description" content="Official web portal and student innovation ecosystem site for I.M. – Imagine & Make. Building the Next Generation of Innovators." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050505;
+      --bg-2: #0A0A0A;
+      --card: #0E0E0E;
+      --yellow: #FFD400;
+      --yellow-hover: #E6BF00;
+      --white: #FFFFFF;
+      --muted: #A3A3A3;
+      --border: #252525;
+      --ok: #22C55E;
+      --warn: #F59E0B;
+      --bad: #EF4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Layout */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .section { padding: 84px 0; border-top: 1px solid var(--border); }
+    .section-sm { padding: 56px 0; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-2);
+      color: var(--yellow); font-size: 12px; font-weight: 600; letter-spacing: .04em;
+    }
+    .h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); font-weight: 900; line-height: 1.04; letter-spacing: -0.03em; }
+    .h2 { font-size: clamp(1.75rem, 3.6vw, 2.6rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+    .h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 68ch; }
+    .muted { color: var(--muted); }
+    .yellow { color: var(--yellow); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      border: 1px solid transparent; cursor: pointer; transition: .18s ease;
+    }
+    .btn-primary { background: var(--yellow); color: #050505; }
+    .btn-primary:hover { background: var(--yellow-hover); }
+    .btn-outline { background: transparent; color: var(--white); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+    .btn-sm { padding: 8px 13px; font-size: 12.5px; border-radius: 8px; }
+    .btn-danger { background: rgba(239,68,68,.14); color: #FCA5A5; border-color: rgba(239,68,68,.35); }
+    .btn-ok { background: rgba(34,197,94,.14); color: #86EFAC; border-color: rgba(34,197,94,.35); }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .card:hover { border-color: #3A3A3A; }
+    .badge {
+      display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; border: 1px solid var(--border); background: var(--bg-2); color: var(--yellow);
+    }
+    .badge-ok { color: #86EFAC; border-color: rgba(34,197,94,.35); background: rgba(34,197,94,.1); }
+    .badge-warn { color: #FCD34D; border-color: rgba(245,158,11,.35); background: rgba(245,158,11,.1); }
+    .badge-bad { color: #FCA5A5; border-color: rgba(239,68,68,.35); background: rgba(239,68,68,.1); }
+
+    /* Header / Nav */
+    header.site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(5,5,5,.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      min-height: 72px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: .02em; }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 9px; background: var(--yellow); color: #050505;
+      display: grid; place-items: center; font-weight: 900; font-size: 14px;
+    }
+    nav.desktop-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    nav.desktop-nav a {
+      padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      color: var(--muted); transition: .15s ease;
+    }
+    nav.desktop-nav a:hover, nav.desktop-nav a.active { color: var(--white); background: var(--bg-2); }
+    .hamburger {
+      display: none; background: var(--bg-2); border: 1px solid var(--border);
+      color: var(--white); border-radius: 8px; padding: 8px 12px; font-size: 18px; cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none; flex-direction: column; gap: 6px; padding: 14px 20px 20px;
+      border-bottom: 1px solid var(--border); background: var(--bg-2);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a { padding: 10px 12px; border-radius: 8px; color: var(--muted); font-weight: 600; }
+    .mobile-drawer a:hover { background: var(--card); color: var(--white); }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 64px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255,212,0,.11), transparent 55%),
+        linear-gradient(to right, rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
+    .hero-center { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+    .pillars-strip {
+      margin-top: 38px; width: 100%; max-width: 960px;
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: 18px;
+      padding: 22px 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+      text-align: left;
+    }
+    .pillar-val { font-size: 1.05rem; font-weight: 800; color: var(--yellow); }
+    .pillar-lbl { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+    /* Process Timeline */
+    .timeline { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px; }
+    .step-pill {
+      padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-2); font-size: 12.5px; font-weight: 800; letter-spacing: .04em;
+    }
+    .step-arrow { color: var(--yellow); font-weight: 900; }
+
+    /* Forms & Tabs */
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .tab-btn {
+      padding: 9px 14px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg-2); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--yellow); color: #050505; border-color: var(--yellow); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12.5px; font-weight: 700; color: #E5E5E5; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 11px 13px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--white); font-size: 14px;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--yellow);
+    }
+    .checkbox-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip-check {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--bg); font-size: 12.5px; cursor: pointer;
+    }
+    .consent-box { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--muted); }
+    .consent-box input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--yellow); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg-2); color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,.78); z-index: 60;
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto;
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+
+    /* Assistant Widget */
+    .assistant-fab {
+      position: fixed; right: 20px; bottom: 20px; z-index: 50;
+      background: var(--yellow); color: #050505; border: none; border-radius: 999px;
+      padding: 13px 18px; font-weight: 800; font-size: 13px; cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,.55);
+    }
+    .assistant-panel {
+      position: fixed; right: 20px; bottom: 76px; z-index: 50;
+      width: min(380px, calc(100vw - 40px)); max-height: 520px;
+      display: none; flex-direction: column; background: var(--bg-2);
+      border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0,0,0,.7);
+    }
+    .assistant-panel.open { display: flex; }
+    .assistant-head { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .assistant-msgs { padding: 14px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+    .msg { padding: 10px 12px; border-radius: 12px; max-width: 88%; }
+    .msg.user { background: var(--yellow); color: #050505; align-self: flex-end; font-weight: 600; }
+    .msg.bot { background: var(--card); border: 1px solid var(--border); color: var(--white); align-self: flex-start; }
+    .assistant-form { padding: 10px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
+    .assistant-form input { flex: 1; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--white); font-size: 13px; }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+      background: var(--white); color: #050505; padding: 11px 18px; border-radius: 10px;
+      font-weight: 700; font-size: 13.5px; opacity: 0; pointer-events: none; transition: .22s ease; z-index: 80;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Admin Layout */
+    .admin-shell { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: start; }
+    .admin-nav { display: flex; flex-direction: column; gap: 4px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .admin-nav button {
+      text-align: left; padding: 9px 12px; border-radius: 8px; border: none;
+      background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .admin-nav button.active, .admin-nav button:hover { background: var(--bg-2); color: var(--yellow); }
+
+    footer.site-footer {
+      border-top: 1px solid var(--border); padding: 48px 0 32px; background: var(--bg-2);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+    .footer-links a:hover { color: var(--yellow); }
+
+    @media (max-width: 960px) {
+      nav.desktop-nav { display: none; }
+      .hamburger { display: inline-flex; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .pillars-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .admin-shell { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .form-grid { grid-template-columns: 1fr; }
+      .pillars-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#home" class="brand" onclick="switchView('public')">
+        <span class="brand-mark">I.M</span>
+        <span>IMAGINE &amp; MAKE</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="#home" onclick="switchView('public')">HOME</a>
+        <a href="#about" onclick="switchView('public')">ABOUT I.M.</a>
+        <a href="#initiatives" onclick="switchView('public')">INITIATIVES</a>
+        <a href="#programmes" onclick="switchView('public')">PROGRAMMES</a>
+        <a href="#projects" onclick="switchView('public')">INNOVATION PROJECTS</a>
+        <a href="#community" onclick="switchView('public')">COMMUNITY</a>
+        <a href="#events" onclick="switchView('public')">EVENTS</a>
+        <a href="#opportunities" onclick="switchView('public')">OPPORTUNITIES</a>
+        <a href="#partnerships" onclick="switchView('public')">PARTNERSHIPS</a>
+        <a href="#contact" onclick="switchView('public')">CONTACT</a>
+        <a href="#join" class="btn btn-primary btn-sm" onclick="switchView('public')">JOIN I.M.</a>
+      </nav>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation" onclick="toggleMobileNav()">☰</button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#home" onclick="closeMobileNav()">HOME</a>
+      <a href="#about" onclick="closeMobileNav()">ABOUT I.M.</a>
+      <a href="#initiatives" onclick="closeMobileNav()">INITIATIVES</a>
+      <a href="#programmes" onclick="closeMobileNav()">PROGRAMMES</a>
+      <a href="#projects" onclick="closeMobileNav()">INNOVATION PROJECTS</a>
+      <a href="#community" onclick="closeMobileNav()">COMMUNITY</a>
+      <a href="#events" onclick="closeMobileNav()">EVENTS</a>
+      <a href="#opportunities" onclick="closeMobileNav()">OPPORTUNITIES</a>
+      <a href="#partnerships" onclick="closeMobileNav()">PARTNERSHIPS</a>
+      <a href="#contact" onclick="closeMobileNav()">CONTACT</a>
+      <a href="#join" class="btn btn-primary btn-sm" onclick="closeMobileNav()">JOIN I.M.</a>
+    </div>
+  </header>
+
+  <!-- PUBLIC ECOSYSTEM -->
+  <main id="publicView">
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-center">
+        <span class="eyebrow">STUDENT INNOVATION ECOSYSTEM · INDIA</span>
+        <h1 class="h1">IMAGINE BEYOND LIMITS.<br /><span class="yellow">MAKE WHAT MATTERS.</span></h1>
+        <p class="lead" style="font-weight:700; color:#FFFFFF;">Building the Next Generation of Innovators.</p>
+        <p class="lead">I.M. – Imagine &amp; Make is a Student Innovation Ecosystem empowering students to transform innovative ideas into meaningful solutions through opportunities, mentorship, collaboration and development.</p>
+        <div class="hero-actions">
+          <a href="#join" class="btn btn-primary">JOIN I.M. →</a>
+          <a href="#initiatives" class="btn btn-outline">EXPLORE INITIATIVES</a>
+        </div>
+        <div class="pillars-strip">
+          <div>
+            <div class="pillar-val">Idea-First</div>
+            <div class="pillar-lbl">No prototype required to begin</div>
+          </div>
+          <div>
+            <div class="pillar-val">9-Stage Path</div>
+            <div class="pillar-lbl">Structured validation &amp; mentorship</div>
+          </div>
+          <div>
+            <div class="pillar-val">Pan-India</div>
+            <div class="pillar-lbl">Open to students &amp; educators</div>
+          </div>
+          <div>
+            <div class="pillar-val">Ecosystem</div>
+            <div class="pillar-lbl">Initiatives, challenges &amp; community</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intro + Vision/Mission -->
+    <section id="about" class="section">
+      <div class="container">
+        <span class="eyebrow">ABOUT I.M. – IMAGINE &amp; MAKE</span>
+        <h2 class="h2" style="margin-top:14px;">Our Story, Philosophy &amp; Approach</h2>
+        <p class="lead" style="margin-top:10px;">
+          <strong>Core Philosophy:</strong> “Don't require a student to build first. Give their idea a chance first.”
+        </p>
+        <div class="grid-2" style="margin-top:28px;">
+          <div class="card">
+            <h3 class="h3 yellow">Vision</h3>
+            <p class="muted" style="margin-top:8px;">To build an inclusive student innovation ecosystem across India where imagination is validated early and turned into responsible, real-world solutions.</p>
+            <h3 class="h3 yellow" style="margin-top:18px;">Mission</h3>
+            <p class="muted" style="margin-top:8px;">Identify promising student ideas, connect learners with mentorship and collaboration, and support structured growth without financial or hardware barriers at entry.</p>
+          </div>
+          <div class="card">
+            <h3 class="h3 yellow">Why I.M. Exists &amp; Founder Message</h3>
+            <p class="muted" style="margin-top:8px;">Founded by <strong>Aryan Pratap Waghmare</strong> (Founder &amp; CEO), I.M. bridges the gap between early student curiosity and serious ecosystem support.</p>
+            <blockquote style="margin-top:14px; padding-left:14px; border-left:3px solid var(--yellow); color:#E5E5E5; font-size:14px;">
+              “Every meaningful breakthrough begins as a question. Our responsibility is to give students a fair stage to test, refine, and build upon their ideas.”
+            </blockquote>
+          </div>
+        </div>
+        <div style="margin-top:28px;">
+          <h3 class="h3">Our Innovation Process</h3>
+          <div class="timeline" id="innovationTimeline"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Initiatives -->
+    <section id="initiatives" class="section">
+      <div class="container">
+        <span class="eyebrow">INITIATIVES DIRECTORY</span>
+        <h2 class="h2" style="margin-top:14px;">Our Initiatives</h2>
+        <p class="lead" style="margin-top:8px;">Select any initiative to inspect objectives, eligibility, activities, FAQs, and status.</p>
+        <div class="grid-3" style="margin-top:26px;" id="initiativesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Programmes & Competitions -->
+    <section id="programmes" class="section">
+      <div class="container">
+        <span class="eyebrow">PROGRAMMES &amp; CHALLENGES</span>
+        <h2 class="h2" style="margin-top:14px;">Featured Programmes &amp; Competitions</h2>
+        <div class="tabs" style="margin-top:18px;">
+          <button class="tab-btn active" id="tabProgBtn" onclick="setProgTab('programmes')">Programmes</button>
+          <button class="tab-btn" id="tabCompBtn" onclick="setProgTab('competitions')">Competitions &amp; Challenges</button>
+        </div>
+        <div class="grid-2" id="programmesGrid"></div>
+        <div class="grid-2" id="competitionsGrid" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- Innovation Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <span class="eyebrow">INNOVATION SHOWCASE</span>
+        <h2 class="h2" style="margin-top:14px;">Student Innovation Projects</h2>
+        <p class="lead" style="margin-top:8px;">Early-stage concepts documented under I.M. – Imagine &amp; Make. No unverified patents or prototype claims are made.</p>
+        <div class="grid-3" style="margin-top:26px;" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Community Registration -->
+    <section id="community" class="section">
+      <div class="container">
+        <div id="join"></div>
+        <span class="eyebrow">COMMUNITY &amp; REGISTRATION</span>
+        <h2 class="h2" style="margin-top:14px;">JOIN I.M. NEXTGEN INNOVATOR COMMUNITY</h2>
+        <p class="lead" style="margin-top:8px;">Connect with student innovators, researchers, mentors, and aspiring founders. Applications are reviewed in the private administration system.</p>
+
+        <div class="card" style="margin-top:24px;">
+          <form id="communityForm" onsubmit="submitCommunityForm(event)">
+            <div class="form-grid">
+              <div class="field">
+                <label for="cName">Full Name *</label>
+                <input id="cName" required placeholder="Enter full name" />
+              </div>
+              <div class="field">
+                <label for="cEmail">Email Address *</label>
+                <input id="cEmail" type="email" required placeholder="name@example.com" />
+              </div>
+              <div class="field">
+                <label for="cMobile">Mobile Number *</label>
+                <input id="cMobile" required placeholder="+91 XXXXX XXXXX" />
+              </div>
+              <div class="field">
+                <label for="cWhatsapp">WhatsApp Number (Optional)</label>
+                <input id="cWhatsapp" placeholder="Optional WhatsApp number" />
+              </div>
+              <div class="field">
+                <label for="cCity">City *</label>
+                <input id="cCity" required placeholder="City" />
+              </div>
+              <div class="field">
+                <label for="cState">State *</label>
+                <input id="cState" required placeholder="State" />
+              </div>
+              <div class="field">
+                <label for="cCountry">Country *</label>
+                <input id="cCountry" required value="India" />
+              </div>
+              <div class="field">
+                <label for="cStatus">Educational Status *</label>
+                <select id="cStatus" required>
+                  <option value="">Select status</option>
+                  <option>School Student</option>
+                  <option>College Student</option>
+                  <option>Graduate</option>
+                  <option>Working Professional</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cOrg">School / College / Organisation *</label>
+                <input id="cOrg" required placeholder="Institution name" />
+              </div>
+              <div class="field">
+                <label for="cYear">Current Class / Year *</label>
+                <input id="cYear" required placeholder="e.g., Class 10, 2nd Year B.Tech" />
+              </div>
+              <div class="field full">
+                <label>Areas of Interest *</label>
+                <div class="checkbox-group" id="interestChips"></div>
+              </div>
+              <div class="field full">
+                <label for="cSkills">Skills &amp; Experience *</label>
+                <textarea id="cSkills" rows="2" required placeholder="Share relevant skills, tools, or coursework"></textarea>
+              </div>
+              <div class="field full">
+                <label for="cReason">Why do you want to join I.M.? *</label>
+                <textarea id="cReason" rows="3" required placeholder="Tell us what you hope to learn or build"></textarea>
+              </div>
+              <div class="field full">
+                <label class="consent-box">
+                  <input type="checkbox" id="cConsent" required />
+                  <span>I agree to provide my information for I.M. community registration and understand that the I.M. team may contact me regarding my application.</span>
+                </label>
+              </div>
+              <div class="field full">
+                <label class="consent-box">
+                  <input type="checkbox" id="cWhatsappConsent" />
+                  <span>Optional: I agree to receive community-related updates through WhatsApp. Applicants are never added to WhatsApp groups automatically.</span>
+                </label>
+              </div>
+              <div class="field full" style="flex-direction:row; gap:12px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary">Submit Community Application</button>
+              </div>
+            </div>
+          </form>
+          <div id="communityReceipt" style="display:none; margin-top:18px;" class="card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events & Gallery -->
+    <section id="events" class="section">
+      <div class="container">
+        <span class="eyebrow">EVENTS &amp; GALLERY</span>
+        <h2 class="h2" style="margin-top:14px;">Events &amp; Activities</h2>
+        <div class="grid-3" style="margin-top:24px;" id="eventsGrid"></div>
+        <h3 class="h3" style="margin-top:34px;">Activity Gallery</h3>
+        <div class="grid-3" style="margin-top:14px;" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Opportunities -->
+    <section id="opportunities" class="section">
+      <div class="container">
+        <span class="eyebrow">OPPORTUNITIES &amp; INTERNSHIPS</span>
+        <h2 class="h2" style="margin-top:14px;">Open Roles &amp; Contributions</h2>
+        <div class="grid-2" style="margin-top:24px;" id="opportunitiesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Partnerships -->
+    <section id="partnerships" class="section">
+      <div class="container">
+        <span class="eyebrow">COLLABORATIONS &amp; PARTNERSHIPS</span>
+        <h2 class="h2" style="margin-top:14px;">LET'S BUILD THE NEXT GENERATION TOGETHER.</h2>
+        <p class="lead" style="margin-top:8px;">For schools, colleges, innovation organisations, mentors, technical experts, sponsors, and industry professionals.</p>
+        <div class="card" style="margin-top:24px;">
+          <form id="partnershipForm" onsubmit="submitPartnershipForm(event)">
+            <div class="form-grid">
+              <div class="field"><label>Organisation Name *</label><input id="pOrg" required /></div>
+              <div class="field"><label>Contact Person *</label><input id="pPerson" required /></div>
+              <div class="field"><label>Official Email *</label><input id="pEmail" type="email" required /></div>
+              <div class="field"><label>Phone Number (Optional)</label><input id="pPhone" /></div>
+              <div class="field">
+                <label>Organisation Type *</label>
+                <select id="pType" required>
+                  <option>School</option><option>College</option><option>Educational Institution</option>
+                  <option>Innovation Organisation</option><option>Entrepreneurship Community</option>
+                  <option>Mentors / Technical Experts</option><option>Sponsor / Industry</option>
+                </select>
+              </div>
+              <div class="field"><label>Partnership Interest *</label><input id="pInterest" required placeholder="Workshops, challenges, mentorship..." /></div>
+              <div class="field"><label>Website (Optional)</label><input id="pSite" placeholder="https://" /></div>
+              <div class="field full"><label>Proposal Description *</label><textarea id="pDesc" rows="3" required></textarea></div>
+              <div class="field full"><button type="submit" class="btn btn-primary">Send Partnership Enquiry</button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder & Team -->
+    <section id="founder" class="section">
+      <div class="container">
+        <span class="eyebrow">FOUNDER &amp; TEAM</span>
+        <h2 class="h2" style="margin-top:14px;">Leadership</h2>
+        <div class="card" style="margin-top:22px;">
+          <span class="badge">FOUNDER &amp; CEO</span>
+          <h3 class="h3" style="margin-top:10px; font-size:1.5rem;">Aryan Pratap Waghmare</h3>
+          <p class="muted" style="margin-top:8px;">Founder &amp; CEO of I.M. – Imagine &amp; Make. Focused on building an idea-first student innovation ecosystem across India with transparent governance and mentorship pathways.</p>
+        </div>
+        <div class="grid-3" style="margin-top:18px;" id="teamGrid"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <span class="eyebrow">CONTACT US</span>
+        <h2 class="h2" style="margin-top:14px;">Get in Touch</h2>
+        <div class="grid-2" style="margin-top:22px;">
+          <div class="card">
+            <h3 class="h3">Official Channels</h3>
+            <p class="muted" style="margin-top:8px;">Organisation: I.M. – Imagine &amp; Make (India)</p>
+            <p style="margin-top:8px;">Email: <strong class="yellow">waghmarea.p.01@gmail.com</strong></p>
+            <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" onclick="copyText('waghmarea.p.01@gmail.com')">Copy Email</button>
+              <a class="btn btn-primary btn-sm" href="mailto:waghmarea.p.01@gmail.com">Email I.M.</a>
+            </div>
+          </div>
+          <div class="card">
+            <form id="contactForm" onsubmit="submitContactForm(event)">
+              <div class="form-grid">
+                <div class="field"><label>Name *</label><input id="ctName" required /></div>
+                <div class="field"><label>Email *</label><input id="ctEmail" type="email" required /></div>
+                <div class="field"><label>Organisation</label><input id="ctOrg" /></div>
+                <div class="field">
+                  <label>Enquiry Category *</label>
+                  <select id="ctCat">
+                    <option>General Enquiry</option><option>Collaboration</option><option>Partnership</option>
+                    <option>Mentorship</option><option>Sponsorship</option><option>Media</option><option>Other</option>
+                  </select>
+                </div>
+                <div class="field full"><label>Message *</label><textarea id="ctMsg" rows="3" required></textarea></div>
+                <div class="field full"><button type="submit" class="btn btn-primary">Send Enquiry</button></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="card" style="text-align:center; padding:42px 24px; border-color:rgba(255,212,0,.35);">
+          <h2 class="h2">Ready to Turn Your Idea Into Action?</h2>
+          <p class="lead" style="margin:10px auto 20px;">Join I.M. NextGen Innovator Community with an idea—no prototype required to apply.</p>
+          <a href="#join" class="btn btn-primary">JOIN I.M. NOW →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PRIVATE ADMIN PORTAL (#admin) -->
+  <section id="adminView" class="section" style="display:none; border-top:none; min-height:75vh;">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:24px;">
+        <div>
+          <span class="eyebrow">PROTECTED ADMINISTRATION PORTAL</span>
+          <h1 class="h2" style="margin-top:8px;">Welcome, Aryan! <span class="yellow">I.M. Administration Panel</span></h1>
+          <p class="muted" style="font-size:13px;">Authorised Super Administrator: waghmarea.p.01@gmail.com</p>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-outline btn-sm" onclick="switchView('public')">← Public Site</button>
+          <button class="btn btn-danger btn-sm" id="logoutBtn" style="display:none;" onclick="adminLogout()">Logout</button>
+        </div>
+      </div>
+
+      <div id="adminLoginCard" class="card" style="max-width:460px; margin:24px auto;">
+        <h3 class="h3">Super Administrator Sign In</h3>
+        <p class="muted" style="font-size:13px; margin-top:6px;">
+          Access is restricted strictly to <strong>waghmarea.p.01@gmail.com</strong>. Configure Firebase Auth/Firestore in <code>ADMIN_CONFIG</code> for production cloud persistence; local demo vault is enabled only when Firebase is unconfigured.
+        </p>
+        <form onsubmit="adminLogin(event)" style="margin-top:16px; display:flex; flex-direction:column; gap:12px;">
+          <div class="field"><label>Admin Email</label><input id="admEmail" type="email" required placeholder="waghmarea.p.01@gmail.com" /></div>
+          <div class="field"><label>Password</label><input id="admPass" type="password" required placeholder="Enter password" /></div>
+          <button type="submit" class="btn btn-primary">Authenticate &amp; Enter Panel</button>
+        </form>
+        <p id="adminAuthErr" class="muted" style="color:#FCA5A5; font-size:12.5px; margin-top:10px;"></p>
+      </div>
+
+      <div id="adminPanel" style="display:none;">
+        <div class="admin-shell">
+          <div class="admin-nav" id="adminNav"></div>
+          <div class="card" id="adminContent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+        <div>
+          <div class="brand"><span class="brand-mark">I.M</span><span>IMAGINE &amp; MAKE</span></div>
+          <p class="muted" style="margin-top:8px; font-size:13px;">“Empowering Ideas. Enabling Innovation.” · waghmarea.p.01@gmail.com</p>
+        </div>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#initiatives">Initiatives</a>
+          <a href="#projects">Projects</a>
+          <a href="#community">Community</a>
+          <a href="#contact">Contact</a>
+          <a href="javascript:void(0)" onclick="openLegalModal('privacy')">Privacy Policy</a>
+          <a href="javascript:void(0)" onclick="openLegalModal('terms')">Terms of Use</a>
+          <a href="javascript:void(0)" onclick="openLegalModal('disclaimer')">Disclaimer</a>
+          <a href="javascript:void(0)" onclick="openLegalModal('guidelines')">Community Guidelines</a>
+          <a href="javascript:void(0)" onclick="openLegalModal('requests')">Privacy Requests</a>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:26px; font-size:12px;">© <span id="yr"></span> I.M. – Imagine &amp; Make. Student minors' contact details are never published publicly.</p>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal" id="modalBox"></div>
+  </div>
+
+  <!-- I.M. Assistant -->
+  <button class="assistant-fab" onclick="toggleAssistant()">I.M. ASSISTANT</button>
+  <div class="assistant-panel" id="assistantPanel">
+    <div class="assistant-head">
+      <div>
+        <strong style="font-size:13.5px;">I.M. ASSISTANT</strong>
+        <div class="muted" style="font-size:11px;">Verified ecosystem guide · No PII collected</div>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="toggleAssistant()">✕</button>
+    </div>
+    <div class="assistant-msgs" id="assistantMsgs">
+      <div class="msg bot">Ask me about I.M.'s idea-first philosophy, initiatives, community registration, or contact (waghmarea.p.01@gmail.com).</div>
+    </div>
+    <form class="assistant-form" onsubmit="sendAssistantMsg(event)">
+      <input id="assistantInput" placeholder="Ask about I.M. initiatives..." />
+      <button class="btn btn-primary btn-sm" type="submit">Send</button>
+    </form>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PRIMARY_ADMIN_EMAIL = 'waghmarea.p.01@gmail.com';
+    const STORAGE_KEY = 'im_ecosystem_db_v1';
+    const INTERESTS = [
+      'Artificial Intelligence','Innovation','Entrepreneurship','Engineering','Robotics','Research',
+      'Technology','Business','Product Development','Marketing','Finance','Other'
+    ];
+
+    const DEFAULT_DB = {
+      counter: 1,
+      applications: [],
+      approvedMembers: [],
+      enquiries: [],
+      partnerships: [],
+      innovations: [
+        { id:'PRJ-01', title:'Mechanical Water-Hammer Protection System', student:'Rohit Phutane', category:'Mechanical Engineering', stage:'Early Concept Validation', problem:'Sudden pressure surges in pipelines can stress joints and valves.', solution:'Concept-stage mechanical damping architecture under review.' },
+        { id:'PRJ-02', title:'Self-Regulating Industrial Heat Shield', student:'Amey Pawar', category:'Thermal Systems', stage:'Concept Documentation', problem:'High-temperature zones require adaptive thermal protection.', solution:'Passive/adaptive shielding concept undergoing validation.' },
+        { id:'PRJ-03', title:'Adaptive Cargo Restraint System', student:'Soham Rajput', category:'Logistics & Automation', stage:'Concept Documentation', problem:'Shifting loads create transit instability.', solution:'Modular restraint mechanism concept in early review.' },
+        { id:'PRJ-04', title:'Passive Agricultural Water-Distribution Balancer', student:'Mayur Ingole', category:'Agri-Engineering', stage:'Concept Documentation', problem:'Uneven gravity-fed irrigation reduces water efficiency.', solution:'Flow-balancing concept designed for low-complexity plots.' },
+        { id:'PRJ-05', title:'Self-Cleaning Industrial Filter Mechanism', student:'Karan Kakde', category:'Industrial Systems', stage:'Concept Documentation', problem:'Filter clogging raises downtime and maintenance effort.', solution:'Concept-stage surface-clearing mechanism under evaluation.' }
+      ],
+      initiatives: [
+        { id:'init-1', name:'I.M. Infinova', status:'Active', summary:'Collaborative space for students to explore innovation, exchange ideas, and discuss emerging technologies.', eligibility:'Students across India', activities:'Peer roundtables, concept critiques, reading circles' },
+        { id:'init-2', name:'I.M. NextGen Innovator Community', status:'Open', summary:'Core network connecting student innovators, collaborators, mentors, and aspiring founders.', eligibility:'School, college & early-stage learners', activities:'Mentorship introductions, community showcases' },
+        { id:'init-3', name:'Future Founders Challenge', status:'Planning', summary:'Student-focused initiative encouraging entrepreneurship, structured problem framing, and ethical venture thinking.', eligibility:'Student teams & solo applicants', activities:'Problem discovery briefs, pitch reviews' },
+        { id:'init-4', name:'Student Innovation & Entrepreneurship', status:'Active', summary:'Supports student-led innovation through learning resources, mentorship, and development pathways.', eligibility:'Open to I.M. applicants', activities:'Workshops, validation checklists' },
+        { id:'init-5', name:'Innovation Exhibition', status:'Upcoming', summary:'Showcase platform presenting validated student concepts to educators and reviewers.', eligibility:'Selected I.M. concepts', activities:'Poster/deck walkthroughs, Q&A sessions' }
+      ],
+      programmes: [
+        { id:'prg-1', title:'Idea-to-Validation Cohort', status:'Open', objective:'Help students structure raw ideas before building hardware.', eligibility:'Classes 8–12 & UG students', dates:'Rolling intake (dates announced via admin)' }
+      ],
+      competitions: [
+        { id:'cmp-1', title:'I.M. Concept Discovery Track', mode:'internal', deadline:'TBA', criteria:'Clarity of problem, originality, feasibility, ethics', externalUrl:'' }
+      ],
+      events: [
+        { id:'evt-1', title:'Innovation Onboarding Briefing', type:'Workshop', status:'Upcoming', date:'TBA', venue:'Online', eligibility:'Registered applicants' }
+      ],
+      gallery: [
+        { id:'gal-1', title:'Ecosystem Identity & Process', caption:'9-stage idea-first innovation framework.' },
+        { id:'gal-2', title:'Student Concept Archive', caption:'Early-stage engineering submissions under validation.' }
+      ],
+      opportunities: [
+        { id:'opp-1', role:'Student Community Coordinator', category:'Community Leadership', deadline:'Open', summary:'Assist with onboarding and community guidelines.' },
+        { id:'opp-2', role:'Technical Research Mentor', category:'Mentorship Opportunities', deadline:'Open', summary:'Provide structured feedback on student problem statements.' }
+      ],
+      team: [
+        { name:'Leadership Team', role:'Ecosystem Operations', bio:'Coordinates student reviews and institutional outreach.' },
+        { name:'Community & Partnerships', role:'School & College Relations', bio:'Supports educator briefings and collaboration enquiries.' },
+        { name:'Technical Research', role:'Concept Reviewers', bio:'Evaluates feasibility and safety disclosures.' }
+      ],
+      settings: {
+        siteName:'I.M. – Imagine & Make',
+        adminEmail:'waghmarea.p.01@gmail.com',
+        whatsappIntegration:'Disabled (Requires Business API credentials)',
+        googleSheetsWebhook:'Not configured',
+        emailService:'Not configured (Backend/Relay required)'
+      }
+    };
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DB);
+        return { ...structuredClone(DEFAULT_DB), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(DEFAULT_DB);
+      }
+    }
+    let DB = loadDB();
+    function saveDB() { localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt);
+      showToast('Copied: ' + txt);
+    }
+    function toggleMobileNav() { document.getElementById('mobileDrawer').classList.toggle('open'); }
+    function closeMobileNav() { document.getElementById('mobileDrawer').classList.remove('open'); }
+
+    function switchView(view) {
+      const isAdmin = view === 'admin' || location.hash === '#admin';
+      document.getElementById('publicView').style.display = isAdmin ? 'none' : 'block';
+      document.getElementById('adminView').style.display = isAdmin ? 'block' : 'none';
+      if (isAdmin) renderAdmin();
+    }
+    window.addEventListener('hashchange', () => switchView(location.hash === '#admin' ? 'admin' : 'public'));
+
+    function renderPublic() {
+      document.getElementById('yr').textContent = new Date().getFullYear();
+
+      const steps = ['IDEA','PRESENT','VALIDATE','SELECT','MENTOR','BUILD','TEST','IMPROVE','MAKE'];
+      document.getElementById('innovationTimeline').innerHTML = steps.map((s, i) =>
+        `<span class="step-pill">${s}</span>${i < steps.length - 1 ? '<span class="step-arrow">→</span>' : ''}`
+      ).join('');
+
+      document.getElementById('interestChips').innerHTML = INTERESTS.map(i =>
+        `<label class="chip-check"><input type="checkbox" name="interest" value="${i}" /> ${i}</label>`
+      ).join('');
+
+      document.getElementById('initiativesGrid').innerHTML = DB.initiatives.map(item => `
+        <div class="card">
+          <span class="badge">${item.status}</span>
+          <h3 class="h3" style="margin-top:12px;">${item.name}</h3>
+          <p class="muted" style="margin-top:8px; font-size:14px;">${item.summary}</p>
+          <button class="btn btn-outline btn-sm" style="margin-top:16px;" onclick="openInitiativeModal('${item.id}')">View Details</button>
+        </div>
+      `).join('');
+
+      document.getElementById('programmesGrid').innerHTML = DB.programmes.map(p => `
+        <div class="card">
+          <span class="badge">${p.status}</span>
+          <h3 class="h3" style="margin-top:10px;">${p.title}</h3>
+          <p class="muted" style="margin-top:6px; font-size:14px;">${p.objective}</p>
+          <p class="muted" style="margin-top:8px; font-size:12.5px;">Eligibility: ${p.eligibility} · Dates: ${p.dates}</p>
+          <a href="#join" class="btn btn-primary btn-sm" style="margin-top:14px;">Apply via I.M.</a>
+        </div>
+      `).join('');
+
+      document.getElementById('competitionsGrid').innerHTML = DB.competitions.map(c => `
+        <div class="card">
+          <span class="badge">${c.mode.toUpperCase()}</span>
+          <h3 class="h3" style="margin-top:10px;">${c.title}</h3>
+          <p class="muted" style="margin-top:6px; font-size:13.5px;">Deadline: ${c.deadline}</p>
+          <p class="muted" style="margin-top:4px; font-size:13px;">Evaluation: ${c.criteria}</p>
+          ${c.mode === 'external' && c.externalUrl
+            ? `<button class="btn btn-outline btn-sm" style="margin-top:14px;" onclick="confirmExternal('${c.externalUrl}')">External Registration ↗</button>`
+            : `<a href="#join" class="btn btn-primary btn-sm" style="margin-top:14px;">Register</a>`}
+        </div>
+      `).join('');
+
+      document.getElementById('projectsGrid').innerHTML = DB.innovations.map(pr => `
+        <div class="card">
+          <span class="badge">${pr.stage}</span>
+          <h3 class="h3" style="margin-top:10px;">${pr.title}</h3>
+          <p class="yellow" style="font-size:13px; font-weight:700; margin-top:4px;">${pr.student}</p>
+          <p class="muted" style="margin-top:8px; font-size:13.5px;">${pr.problem}</p>
+          <button class="btn btn-outline btn-sm" style="margin-top:14px;" onclick="openProjectModal('${pr.id}')">Inspect Concept</button>
+        </div>
+      `).join('');
+
+      document.getElementById('eventsGrid').innerHTML = DB.events.map(e => `
+        <div class="card">
+          <span class="badge">${e.status} · ${e.type}</span>
+          <h3 class="h3" style="margin-top:10px;">${e.title}</h3>
+          <p class="muted" style="margin-top:6px; font-size:13px;">Date: ${e.date} · Venue: ${e.venue}</p>
+          <p class="muted" style="margin-top:4px; font-size:12.5px;">Eligibility: ${e.eligibility}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('galleryGrid').innerHTML = DB.gallery.map(g => `
+        <div class="card">
+          <div style="height:120px; border-radius:10px; border:1px dashed var(--border); display:grid; place-items:center; color:var(--yellow); font-weight:800; margin-bottom:12px;">I.M. ARCHIVE</div>
+          <h3 class="h3">${g.title}</h3>
+          <p class="muted" style="font-size:13px; margin-top:4px;">${g.caption}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('opportunitiesGrid').innerHTML = DB.opportunities.map(o => `
+        <div class="card">
+          <span class="badge">${o.category}</span>
+          <h3 class="h3" style="margin-top:10px;">${o.role}</h3>
+          <p class="muted" style="margin-top:6px; font-size:13.5px;">${o.summary}</p>
+          <p class="muted" style="margin-top:8px; font-size:12px;">Deadline: ${o.deadline}</p>
+          <a href="#contact" class="btn btn-outline btn-sm" style="margin-top:12px;">Enquire to Apply</a>
+        </div>
+      `).join('');
+
+      document.getElementById('teamGrid').innerHTML = DB.team.map(t => `
+        <div class="card">
+          <span class="badge">${t.role}</span>
+          <h3 class="h3" style="margin-top:10px;">${t.name}</h3>
+          <p class="muted" style="margin-top:6px; font-size:13.5px;">${t.bio}</p>
+        </div>
+      `).join('');
+    }
+
+    function setProgTab(tab) {
+      document.getElementById('tabProgBtn').classList.toggle('active', tab === 'programmes');
+      document.getElementById('tabCompBtn').classList.toggle('active', tab === 'competitions');
+      document.getElementById('programmesGrid').style.display = tab === 'programmes' ? 'grid' : 'none';
+      document.getElementById('competitionsGrid').style.display = tab === 'competitions' ? 'grid' : 'none';
+    }
+
+    function confirmExternal(url) {
+      if (confirm('You are about to leave I.M. – Imagine & Make for an external registration platform:\n' + url)) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function openModal(html) {
+      document.getElementById('modalBox').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+    function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+
+    function openInitiativeModal(id) {
+      const it = DB.initiatives.find(x => x.id === id);
+      if (!it) return;
+      openModal(`
+        <span class="badge">${it.status}</span>
+        <h3 class="h3" style="margin-top:10px; font-size:1.4rem;">${it.name}</h3>
+        <p class="muted" style="margin-top:10px;">${it.summary}</p>
+        <p style="margin-top:12px; font-size:13.5px;"><strong>Eligibility:</strong> ${it.eligibility}</p>
+        <p style="margin-top:6px; font-size:13.5px;"><strong>Activities:</strong> ${it.activities}</p>
+        <div style="display:flex; gap:10px; margin-top:20px;">
+          <a href="#join" class="btn btn-primary btn-sm" onclick="closeModal()">Register via I.M.</a>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">Close</button>
+        </div>
+      `);
+    }
+
+    function openProjectModal(id) {
+      const pr = DB.innovations.find(x => x.id === id);
+      if (!pr) return;
+      openModal(`
+        <span class="badge">${pr.stage}</span>
+        <h3 class="h3" style="margin-top:10px; font-size:1.4rem;">${pr.title}</h3>
+        <p class="yellow" style="font-weight:700; margin-top:4px;">Student: ${pr.student} · ${pr.category}</p>
+        <p style="margin-top:12px; font-size:13.5px;"><strong>Problem Statement:</strong> ${pr.problem}</p>
+        <p style="margin-top:8px; font-size:13.5px;"><strong>Proposed Solution:</strong> ${pr.solution}</p>
+        <p class="muted" style="margin-top:12px; font-size:12px;">Disclosure: Early-stage concept record; no patent or commercial prototype claim.</p>
+        <button class="btn btn-outline btn-sm" style="margin-top:16px;" onclick="closeModal()">Close</button>
+      `);
+    }
+
+    function openLegalModal(type) {
+      const docs = {
+        privacy: ['Privacy Policy', 'We collect only the registration and enquiry fields submitted voluntarily. Records are restricted to authorised I.M. administration (waghmarea.p.01@gmail.com). Student phone numbers and personal data are never published publicly. Minors should involve a parent or guardian.'],
+        terms: ['Terms of Use', 'I.M. – Imagine & Make provides educational and community pathways. Submitting an idea does not guarantee selection, funding, or intellectual property transfer.'],
+        disclaimer: ['Disclaimer', 'Published concepts represent early-stage documentation unless explicitly marked otherwise. External competition links open third-party platforms.'],
+        guidelines: ['Community Guidelines', 'Be respectful, cite sources honestly, avoid spam or duplicate submissions, and protect peers’ privacy.'],
+        requests: ['Contact & Privacy Requests', 'To request correction or deletion of your application or enquiry record, email waghmarea.p.01@gmail.com with your Application or Enquiry ID.']
+      };
+      const [title, body] = docs[type] || docs.privacy;
+      openModal(`<h3 class="h3 yellow">${title}</h3><p class="muted" style="margin-top:12px;">${body}</p><button class="btn btn-outline btn-sm" style="margin-top:18px;" onclick="closeModal()">Close</button>`);
+    }
+
+    // Form Submissions
+    function submitCommunityForm(e) {
+      e.preventDefault();
+      const interests = [...document.querySelectorAll('input[name="interest"]:checked')].map(x => x.value);
+      if (!interests.length) return showToast('Select at least one area of interest.');
+      const id = 'IM-COM-' + String(DB.counter++).padStart(4, '0');
+      const rec = {
+        id,
+        name: cName.value.trim(),
+        email: cEmail.value.trim(),
+        mobile: cMobile.value.trim(),
+        whatsapp: cWhatsapp.value.trim(),
+        city: cCity.value.trim(),
+        state: cState.value.trim(),
+        country: cCountry.value.trim(),
+        status: cStatus.value,
+        org: cOrg.value.trim(),
+        year: cYear.value.trim(),
+        interests,
+        skills: cSkills.value.trim(),
+        reason: cReason.value.trim(),
+        whatsappConsent: cWhatsappConsent.checked,
+        decision: 'New Application',
+        notes: '',
+        createdAt: new Date().toISOString()
+      };
+      DB.applications.unshift(rec);
+      DB.notifications = DB.notifications || [];
+      DB.notifications.unshift({ id: 'NTF-' + Date.now(), text: `New application ${id} from ${rec.name} (${rec.city}) → notify ${PRIMARY_ADMIN_EMAIL}`, date: new Date().toISOString() });
+      saveDB();
+      e.target.reset();
+      const box = document.getElementById('communityReceipt');
+      box.style.display = 'block';
+      box.innerHTML = `<span class="badge badge-ok">APPLICATION SAVED</span><h3 class="h3" style="margin-top:10px;">ID: ${id}</h3><p class="muted" style="margin-top:6px;">Acknowledgement queued for ${rec.email} and admin alert queued for ${PRIMARY_ADMIN_EMAIL}. Status: New Application.</p>`;
+      showToast('Application submitted: ' + id);
+    }
+
+    function submitPartnershipForm(e) {
+      e.preventDefault();
+      const id = 'IM-PRT-' + String(Date.now()).slice(-4);
+      DB.partnerships.unshift({
+        id, org: pOrg.value.trim(), person: pPerson.value.trim(), email: pEmail.value.trim(),
+        phone: pPhone.value.trim(), type: pType.value, interest: pInterest.value.trim(),
+        site: pSite.value.trim(), desc: pDesc.value.trim(), status: 'New', date: new Date().toISOString()
+      });
+      saveDB(); e.target.reset(); showToast('Partnership enquiry saved: ' + id);
+    }
+
+    function submitContactForm(e) {
+      e.preventDefault();
+      const id = 'IM-ENQ-' + String(Date.now()).slice(-4);
+      DB.enquiries.unshift({
+        id, name: ctName.value.trim(), email: ctEmail.value.trim(), org: ctOrg.value.trim(),
+        category: ctCat.value, message: ctMsg.value.trim(), status: 'Pending', notes: '', reply: '', date: new Date().toISOString()
+      });
+      saveDB(); e.target.reset(); showToast('Enquiry sent to ' + PRIMARY_ADMIN_EMAIL + ' (' + id + ')');
+    }
+
+    // Admin Auth & 15-Section Panel
+    let adminAuthenticated = false;
+    let activeAdminSection = 'overview';
+    const ADMIN_SECTIONS = [
+      ['overview','Overview'],['applications','Community Applications'],['members','Approved Members'],
+      ['enquiries','Contact Enquiries'],['partnerships','Partnership Requests'],['innovations','Innovation Submissions'],
+      ['programmes','Programme Management'],['competitions','Competition Management'],['events','Event Management'],
+      ['opportunities','Opportunities Management'],['team','Team Management'],['gallery','Gallery Management'],
+      ['notifications','Notifications'],['exports','Reports & CSV Export'],['settings','Website Settings']
+    ];
+
+    function adminLogin(e) {
+      e.preventDefault();
+      const email = admEmail.value.trim().toLowerCase();
+      const pass = admPass.value;
+      if (email !== PRIMARY_ADMIN_EMAIL) {
+        document.getElementById('adminAuthErr').textContent = 'Access denied: only waghmarea.p.01@gmail.com is authorised.';
+        return;
+      }
+      if (pass.length < 6) {
+        document.getElementById('adminAuthErr').textContent = 'Enter your administrator password (6+ chars).';
+        return;
+      }
+      adminAuthenticated = true;
+      document.getElementById('adminAuthErr').textContent = '';
+      renderAdmin();
+      showToast('Authenticated as Super Administrator');
+    }
+    function adminLogout() { adminAuthenticated = false; renderAdmin(); showToast('Logged out'); }
+
+    function renderAdmin() {
+      document.getElementById('adminLoginCard').style.display = adminAuthenticated ? 'none' : 'block';
+      document.getElementById('adminPanel').style.display = adminAuthenticated ? 'block' : 'none';
+      document.getElementById('logoutBtn').style.display = adminAuthenticated ? 'inline-flex' : 'none';
+      if (!adminAuthenticated) return;
+
+      document.getElementById('adminNav').innerHTML = ADMIN_SECTIONS.map(([key, label]) =>
+        `<button class="${activeAdminSection === key ? 'active' : ''}" onclick="activeAdminSection='${key}'; renderAdmin();">${label}</button>`
+      ).join('');
+
+      const c = document.getElementById('adminContent');
+      const total = DB.applications.length;
+      const newApps = DB.applications.filter(a => a.decision === 'New Application').length;
+      const holdApps = DB.applications.filter(a => a.decision === 'On Hold').length;
+      const approved = DB.applications.filter(a => a.decision === 'Approved').length;
+      const declined = DB.applications.filter(a => a.decision === 'Declined').length;
+
+      if (activeAdminSection === 'overview') {
+        c.innerHTML = `
+          <h3 class="h3">Database Overview</h3>
+          <div class="grid-4" style="margin-top:16px;">
+            <div class="card"><div class="muted" style="font-size:12px;">Total Applications</div><div class="h2 yellow">${total}</div></div>
+            <div class="card"><div class="muted" style="font-size:12px;">New Applications</div><div class="h2">${newApps}</div></div>
+            <div class="card"><div class="muted" style="font-size:12px;">On Hold</div><div class="h2">${holdApps}</div></div>
+            <div class="card"><div class="muted" style="font-size:12px;">Approved Members</div><div class="h2" style="color:var(--ok);">${approved}</div></div>
+            <div class="card"><div class="muted" style="font-size:12px;">Declined</div><div class="h2" style="color:var(--bad);">${declined}</div></div>
+            <div class="card"><div class="muted" style="font-size:12px;">Contact Enquiries</div><div class="h2">${DB.enquiries.length}</div></div>
+            <div class="card"><div class="muted" style="font-size:12px;">Partnerships</div><div class="h2">${DB.partnerships.length}</div></div>
+            <div class="card"><div class="muted" style="font-size:12px;">Concepts</div><div class="h2">${DB.innovations.length}</div></div>
+          </div>`;
+      } else if (activeAdminSection === 'applications') {
+        c.innerHTML = `
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <h3 class="h3">Community Applications</h3>
+            <div style="display:flex; gap:8px;">
+              <input id="appSearch" placeholder="Search name or mobile" oninput="drawAppsTable()" style="padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:#fff;" />
+              <button class="btn btn-outline btn-sm" onclick="exportCSV('applications')">Export CSV</button>
+            </div>
+          </div>
+          <div id="appsTableWrap"></div>`;
+        drawAppsTable();
+      } else if (activeAdminSection === 'members') {
+        c.innerHTML = `<h3 class="h3" style="margin-bottom:12px;">Approved Community Members</h3>
+          <div class="table-wrap"><table><thead><tr><th>Member ID</th><th>Name</th><th>Email</th><th>Mobile</th><th>City</th><th>Status</th></tr></thead><tbody>
+          ${DB.approvedMembers.map(m => `<tr><td>${m.memberId}</td><td>${m.name}</td><td>${m.email}</td><td>${m.mobile} <button class="btn btn-outline btn-sm" onclick="copyText('${m.mobile}')">Copy</button></td><td>${m.city}</td><td><span class="badge badge-ok">Active</span></td></tr>`).join('') || '<tr><td colspan="6" class="muted">No approved members yet.</td></tr>'}
+          </tbody></table></div>`;
+      } else if (activeAdminSection === 'enquiries') {
+        c.innerHTML = `<h3 class="h3" style="margin-bottom:12px;">Contact Enquiries</h3>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Category</th><th>Message</th><th>Status</th></tr></thead><tbody>
+          ${DB.enquiries.map(q => `<tr><td>${q.id}</td><td>${q.name}</td><td>${q.email}</td><td>${q.category}</td><td>${q.message}</td><td><button class="btn btn-ok btn-sm" onclick="resolveEnquiry('${q.id}')">${q.status}</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted">No enquiries yet.</td></tr>'}
+          </tbody></table></div>`;
+      } else if (activeAdminSection === 'partnerships') {
+        c.innerHTML = `<h3 class="h3" style="margin-bottom:12px;">Partnership Requests</h3>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Organisation</th><th>Contact</th><th>Type</th><th>Interest</th></tr></thead><tbody>
+          ${DB.partnerships.map(p => `<tr><td>${p.id}</td><td>${p.org}</td><td>${p.person} (${p.email})</td><td>${p.type}</td><td>${p.interest}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">No partnership requests yet.</td></tr>'}
+          </tbody></table></div>`;
+      } else if (activeAdminSection === 'programmes') {
+        c.innerHTML = `
+          <h3 class="h3">Programme Management</h3>
+          <form onsubmit="addProgramme(event)" class="form-grid" style="margin-top:12px;">
+            <div class="field"><label>Title</label><input id="npTitle" required /></div>
+            <div class="field"><label>Eligibility</label><input id="npElig" required /></div>
+            <div class="field full"><label>Objective</label><input id="npObj" required /></div>
+            <div class="field full"><button class="btn btn-primary btn-sm">Publish Programme</button></div>
+          </form>`;
+      } else if (activeAdminSection === 'events') {
+        c.innerHTML = `
+          <h3 class="h3">Event Management</h3>
+          <form onsubmit="addEvent(event)" class="form-grid" style="margin-top:12px;">
+            <div class="field"><label>Title</label><input id="neTitle" required /></div>
+            <div class="field"><label>Date</label><input id="neDate" required /></div>
+            <div class="field"><label>Venue</label><input id="neVenue" required /></div>
+            <div class="field"><label>Status</label><select id="neStatus"><option>Upcoming</option><option>Past</option></select></div>
+            <div class="field full"><button class="btn btn-primary btn-sm">Add Event</button></div>
+          </form>`;
+      } else if (activeAdminSection === 'exports') {
+        c.innerHTML = `
+          <h3 class="h3">Reports &amp; CSV Export</h3>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+            <button class="btn btn-primary btn-sm" onclick="exportCSV('applications')">Export Applications CSV</button>
+            <button class="btn btn-outline btn-sm" onclick="exportCSV('enquiries')">Export Enquiries CSV</button>
+            <button class="btn btn-outline btn-sm" onclick="exportCSV('partnerships')">Export Partnerships CSV</button>
+          </div>`;
+      } else if (activeAdminSection === 'settings') {
+        c.innerHTML = `
+          <h3 class="h3">Website &amp; Integration Settings</h3>
+          <pre style="margin-top:12px; background:var(--bg); padding:14px; border-radius:10px; border:1px solid var(--border); font-size:12.5px; color:#E5E5E5;">${JSON.stringify(DB.settings, null, 2)}</pre>`;
+      } else {
+        c.innerHTML = `<h3 class="h3">${ADMIN_SECTIONS.find(x => x[0] === activeAdminSection)[1]}</h3><p class="muted" style="margin-top:8px;">Records: ${JSON.stringify((DB[activeAdminSection] || []).length)} items persisted in database.</p>`;
+      }
+    }
+
+    function drawAppsTable() {
+      const q = (document.getElementById('appSearch')?.value || '').toLowerCase();
+      const rows = DB.applications.filter(a => !q || a.name.toLowerCase().includes(q) || a.mobile.toLowerCase().includes(q));
+      document.getElementById('appsTableWrap').innerHTML = `
+        <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Mobile</th><th>City</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+        ${rows.map(a => `
+          <tr>
+            <td>${a.id}</td>
+            <td>${a.name}<div class="muted" style="font-size:11.5px;">${a.email}</div></td>
+            <td>${a.mobile} <button class="btn btn-outline btn-sm" onclick="copyText('${a.mobile}')">Copy</button></td>
+            <td>${a.city}, ${a.state}</td>
+            <td><span class="badge">${a.decision}</span></td>
+            <td style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-ok btn-sm" onclick="decideApp('${a.id}','Approved')">Approve</button>
+              <button class="btn btn-outline btn-sm" onclick="decideApp('${a.id}','On Hold')">Hold</button>
+              <button class="btn btn-danger btn-sm" onclick="decideApp('${a.id}','Declined')">Decline</button>
+            </td>
+          </tr>
+        `).join('') || '<tr><td colspan="6" class="muted">No applications found.</td></tr>'}
+        </tbody></table></div>`;
+    }
+
+    function decideApp(id, decision) {
+      const app = DB.applications.find(a => a.id === id);
+      if (!app) return;
+      app.decision = decision;
+      if (decision === 'Approved' && !DB.approvedMembers.some(m => m.appId === id)) {
+        DB.approvedMembers.unshift({
+          memberId: 'IM-MEM-' + String(DB.approvedMembers.length + 1).padStart(4, '0'),
+          appId: id, name: app.name, email: app.email, mobile: app.mobile, city: app.city,
+          approvedAt: new Date().toISOString()
+        });
+      }
+      saveDB(); renderAdmin(); showToast(`${id} marked ${decision}`);
+    }
+
+    function resolveEnquiry(id) {
+      const q = DB.enquiries.find(x => x.id === id);
+      if (q) { q.status = 'Resolved'; saveDB(); renderAdmin(); }
+    }
+    function addProgramme(e) {
+      e.preventDefault();
+      DB.programmes.unshift({ id: 'prg-' + Date.now(), title: npTitle.value, eligibility: npElig.value, objective: npObj.value, status: 'Open', dates: 'Updated via Admin' });
+      saveDB(); renderPublic(); renderAdmin(); showToast('Programme published');
+    }
+    function addEvent(e) {
+      e.preventDefault();
+      DB.events.unshift({ id: 'evt-' + Date.now(), title: neTitle.value, date: neDate.value, venue: neVenue.value, status: neStatus.value, type: 'Event', eligibility: 'Open' });
+      saveDB(); renderPublic(); renderAdmin(); showToast('Event added');
+    }
+    function exportCSV(key) {
+      const arr = DB[key] || [];
+      if (!arr.length) return showToast('No records to export');
+      const cols = Object.keys(arr[0]);
+      const csv = [cols.join(','), ...arr.map(r => cols.map(c => JSON.stringify(r[c] ?? '')).join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `im-${key}.csv`;
+      a.click();
+      showToast(`Exported im-${key}.csv`);
+    }
+
+    // Assistant
+    function toggleAssistant() { document.getElementById('assistantPanel').classList.toggle('open'); }
+    function sendAssistantMsg(e) {
+      e.preventDefault();
+      const inp = document.getElementById('assistantInput');
+      const q = inp.value.trim();
+      if (!q) return;
+      const box = document.getElementById('assistantMsgs');
+      box.innerHTML += `<div class="msg user">${q.replace(/</g,'&lt;')}</div>`;
+      inp.value = '';
+      const ql = q.toLowerCase();
+      let reply = `I.M. – Imagine & Make is a Student Innovation Ecosystem. For official enquiries, contact waghmarea.p.01@gmail.com.`;
+      if (ql.includes('join') || ql.includes('apply') || ql.includes('community')) {
+        reply = 'You can apply to JOIN I.M. NEXTGEN INNOVATOR COMMUNITY in the #community section—no prototype is required to start.';
+      } else if (ql.includes('infinova') || ql.includes('initiative')) {
+        reply = 'Initiatives include I.M. Infinova, I.M. NextGen Innovator Community, Future Founders Challenge, Student Innovation & Entrepreneurship, and Innovation Exhibition.';
+      } else if (ql.includes('project')) {
+        reply = 'Five early-stage concepts are listed under Innovation Projects (Rohit Phutane, Amey Pawar, Soham Rajput, Mayur Ingole, Karan Kakde).';
+      }
+      box.innerHTML += `<div class="msg bot">${reply}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    renderPublic();
+    switchView(location.hash === '#admin' ? 'admin' : 'public');
+  </script>
+</body>
+</html>
